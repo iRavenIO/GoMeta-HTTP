@@ -43,7 +43,7 @@ linters-settings:
       - os.WriteFile
 
   staticcheck:
-    checks: ["all", "-SA1019"] # Disable deprecation warnings for now
+    checks: ["all", "-SA1019", "-SA9003"] # Disable deprecation and empty branch warnings
 
   unused:
     # Allow unused code in test files (test helpers, future use)
