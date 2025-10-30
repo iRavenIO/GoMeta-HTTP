@@ -100,4 +100,4 @@ jobs:
         run: go build -o ./gometa-scan .
 
       - name: Run govulncheck on binary
-        run: govulncheck -scan=binary ./gometa-scan
+        run: govulncheck -mode=binary ./gometa-scan
