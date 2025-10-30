@@ -102,11 +102,7 @@ func validateDirWritable(fl validator.FieldLevel) bool {
 	// Check write permissions by checking Unix permissions
 	// This is a simplified check; actual write access may depend on ACLs
 	mode := info.Mode()
-	if mode.Perm()&0200 != 0 {
-		return true
-	}
-
-	return false
+	return mode.Perm()&0200 != 0
 }
 
 // validateLogLevel checks if the log level is one of: debug, info, warn, error.
