@@ -48,11 +48,12 @@ type SecurityViolation struct {
 
 // SecuritySandbox manages plugin security enforcement
 type SecuritySandbox struct {
-	policy     *SecurityPolicy
-	violations []SecurityViolation
-	mu         sync.RWMutex
-	monitors   map[string]*ResourceMonitor
-	auditLog   *SecurityAuditLog
+	policy        *SecurityPolicy
+	violations    []SecurityViolation
+	violationsMu  sync.Mutex // Separate mutex for violations to avoid deadlock
+	mu            sync.RWMutex
+	monitors      map[string]*ResourceMonitor
+	auditLog      *SecurityAuditLog
 }
 
 // ResourceMonitor tracks resource usage for a plugin
@@ -351,6 +352,9 @@ func (s *SecuritySandbox) recordViolation(pluginID, violationType, message strin
 		Details:   details,
 	}
 
+	s.violationsMu.Lock()
+	defer s.violationsMu.Unlock()
+
 	s.violations = append(s.violations, violation)
 
 	// Keep only last 100 violations in memory
@@ -361,8 +365,8 @@ func (s *SecuritySandbox) recordViolation(pluginID, violationType, message strin
 
 // GetViolations returns all recorded security violations
 func (s *SecuritySandbox) GetViolations() []SecurityViolation {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
+	s.violationsMu.Lock()
+	defer s.violationsMu.Unlock()
 
 	result := make([]SecurityViolation, len(s.violations))
 	copy(result, s.violations)
