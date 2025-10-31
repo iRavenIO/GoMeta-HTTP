@@ -175,9 +175,9 @@ func (pl *DiscoveryPluginLoader) LoadPlugin(discovered *DiscoveredPlugin) (manag
 
 	// Create plugin client configuration
 	clientConfig := &plugin.ClientConfig{
-		HandshakeConfig: pl.handshakeConfig,
-		Plugins:         pl.pluginMap,
-		Cmd:             nil, // Will be set based on executable
+		HandshakeConfig:  pl.handshakeConfig,
+		Plugins:          pl.pluginMap,
+		Cmd:              nil, // Will be set based on executable
 		AllowedProtocols: []plugin.Protocol{},
 	}
 

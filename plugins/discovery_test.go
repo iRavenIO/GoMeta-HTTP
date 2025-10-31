@@ -144,9 +144,9 @@ func TestPluginDiscovery_ValidationErrors(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	tests := []struct {
-		name         string
-		manifest     *PluginManifest
-		expectError  bool
+		name          string
+		manifest      *PluginManifest
+		expectError   bool
 		errorContains string
 	}{
 		{
@@ -441,17 +441,17 @@ func TestPluginManifest_ConfigSchema(t *testing.T) {
 			Required:    []string{"api_key"},
 			Fields: []FieldSchema{
 				{
-					Name:         "api_key",
-					Type:         "string",
-					Description:  "API key for authentication",
-					Required:     true,
+					Name:        "api_key",
+					Type:        "string",
+					Description: "API key for authentication",
+					Required:    true,
 				},
 				{
-					Name:          "timeout",
-					Type:          "integer",
-					Description:   "Operation timeout in seconds",
-					DefaultValue:  "30",
-					Required:      false,
+					Name:         "timeout",
+					Type:         "integer",
+					Description:  "Operation timeout in seconds",
+					DefaultValue: "30",
+					Required:     false,
 				},
 				{
 					Name:          "log_level",
@@ -499,8 +499,8 @@ func TestPluginManifest_Requirements(t *testing.T) {
 		Capabilities: []string{"test"},
 		Requirements: &PluginRequirements{
 			MinGoMetaVersion: "1.2.0",
-			OS:              []string{"linux", "darwin"},
-			Arch:            []string{"amd64", "arm64"},
+			OS:               []string{"linux", "darwin"},
+			Arch:             []string{"amd64", "arm64"},
 			Resources: &ResourceRequirements{
 				MinMemoryMB:    512,
 				MinCPUCores:    2.0,
@@ -561,7 +561,7 @@ func TestPluginDiscovery_MissingExecutable(t *testing.T) {
 	})
 
 	plugins, err := pd.Discover()
-	assert.NoError(t, err) // Discovery succeeds but plugin is marked invalid
+	assert.NoError(t, err)    // Discovery succeeds but plugin is marked invalid
 	assert.Len(t, plugins, 0) // No valid plugins found
 }
 

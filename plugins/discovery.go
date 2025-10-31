@@ -247,11 +247,11 @@ func (pd *PluginDiscovery) scanDirectory(dir string) ([]*DiscoveredPlugin, error
 			// Log error but continue scanning
 			plugin = &DiscoveredPlugin{
 				ManifestPath:     path,
-				Path:            filepath.Dir(path),
-				Valid:           false,
+				Path:             filepath.Dir(path),
+				Valid:            false,
 				ValidationErrors: []string{parseErr.Error()},
-				DiscoveredAt:    time.Now(),
-				LastModified:    info.ModTime(),
+				DiscoveredAt:     time.Now(),
+				LastModified:     info.ModTime(),
 			}
 
 			if pd.onChange != nil {
@@ -333,7 +333,7 @@ func (pd *PluginDiscovery) parseManifest(path string) (*DiscoveredPlugin, error)
 
 	return &DiscoveredPlugin{
 		Manifest:     &manifest,
-		Path:        pluginDir,
+		Path:         pluginDir,
 		ManifestPath: path,
 		Executable:   execPath,
 	}, nil
@@ -634,12 +634,12 @@ func (pd *PluginDiscovery) GetStats() map[string]interface{} {
 
 	return map[string]interface{}{
 		"total_discovered":    len(pd.discovered),
-		"valid_plugins":      validCount,
-		"invalid_plugins":    invalidCount,
-		"directories":        len(pd.directories),
-		"capabilities":       capabilities,
-		"protocols":         protocols,
+		"valid_plugins":       validCount,
+		"invalid_plugins":     invalidCount,
+		"directories":         len(pd.directories),
+		"capabilities":        capabilities,
+		"protocols":           protocols,
 		"auto_reload_enabled": pd.enableAutoReload,
-		"watch_interval":     pd.watchInterval.String(),
+		"watch_interval":      pd.watchInterval.String(),
 	}
 }
