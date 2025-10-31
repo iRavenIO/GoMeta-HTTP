@@ -303,9 +303,9 @@ func TestPluginConfig(t *testing.T) {
 		Version: "1.0.0",
 		Enabled: true,
 		Timeout: 30,
-		Settings: map[string]interface{}{
+		Settings: map[string]string{
 			"api_key": "secret",
-			"debug":   true,
+			"debug":   "true",
 		},
 		RetryPolicy: &RetryConfig{
 			MaxAttempts:         3,
