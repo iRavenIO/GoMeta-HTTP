@@ -721,7 +721,7 @@ func (p *ConnectionPool) CloseAll() {
 	defer p.mu.Unlock()
 
 	for address, pc := range p.connections {
-		pc.conn.Close()
+		_ = pc.conn.Close() // Best effort close
 		delete(p.connections, address)
 	}
 }
@@ -744,7 +744,7 @@ func (p *ConnectionPool) cleanupIdleConnections() {
 	now := time.Now()
 	for address, pc := range p.connections {
 		if !pc.inUse && now.Sub(pc.lastUsed) > p.maxIdle {
-			pc.conn.Close()
+			_ = pc.conn.Close() // Best effort close
 			delete(p.connections, address)
 		}
 	}
