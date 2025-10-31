@@ -114,7 +114,9 @@ func (lm *LifecycleManager) Start(name string) error {
 				entry.Metadata.LoadedAt = time.Now()
 				// We can't set Client directly here as we don't have access to registry
 				// Instead, we'll update through registry
-				lm.registry.UpdateClient(name, &plugin.Client{}, struct{}{})
+				if err := lm.registry.UpdateClient(name, &plugin.Client{}, struct{}{}); err != nil {
+				return fmt.Errorf("failed to update client: %w", err)
+			}
 			}
 
 			// Transition to loaded
@@ -136,7 +138,8 @@ func (lm *LifecycleManager) Start(name string) error {
 	if startErr != nil {
 		// Record error and handle recovery
 		lm.errorHandler.HandleError(name, startErr, ErrorTypeStart)
-		lm.stateMachine.Transition(entry, StateFailed, fmt.Sprintf("Failed to start: %v", startErr))
+		// Best effort transition to failed state
+		_ = lm.stateMachine.Transition(entry, StateFailed, fmt.Sprintf("Failed to start: %v", startErr))
 		return startErr
 	}
 
@@ -341,7 +344,8 @@ func (lm *LifecycleManager) handleHealthCheckFailure(name string, checker *Healt
 		// Too many failures, mark plugin as failed
 		entry, _ := lm.registry.Get(name)
 		if entry != nil {
-			lm.stateMachine.Transition(entry, StateFailed, "Health check failures exceeded threshold")
+			// Best effort transition to failed state
+			_ = lm.stateMachine.Transition(entry, StateFailed, "Health check failures exceeded threshold")
 			recovery := lm.errorHandler.HandleError(name, err, ErrorTypeHealth)
 
 			// Apply recovery strategy
@@ -350,12 +354,13 @@ func (lm *LifecycleManager) handleHealthCheckFailure(name string, checker *Healt
 				// Attempt restart
 				go func() {
 					time.Sleep(5 * time.Second) // Wait before restart
-					lm.Stop(name)
-					lm.Start(name)
+					// Best effort restart - errors are already tracked by errorHandler
+					_ = lm.Stop(name)
+					_ = lm.Start(name)
 				}()
 			case RecoveryStrategyDisable:
-				// Stop the plugin
-				lm.Stop(name)
+				// Stop the plugin - best effort
+				_ = lm.Stop(name)
 			}
 		}
 	}

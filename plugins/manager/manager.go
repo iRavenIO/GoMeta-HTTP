@@ -407,8 +407,8 @@ func (m *Manager) GetHealthStatus(name string) (bool, error) {
 func (m *Manager) ResetCircuitBreaker(name string) {
 	m.errors.ResetCircuitBreaker(name)
 
-	// Clear errors in registry
-	m.registry.ClearErrors(name)
+	// Clear errors in registry (best effort)
+	_ = m.registry.ClearErrors(name)
 }
 
 // GetStateHistory returns the state history for a plugin
