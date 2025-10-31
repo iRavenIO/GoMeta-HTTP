@@ -381,13 +381,13 @@ func TestLifecycleManagerHealthStatus(t *testing.T) {
 // TestHandleHealthCheckFailure tests the handleHealthCheckFailure method
 func TestHandleHealthCheckFailure(t *testing.T) {
 	tests := []struct {
-		name                string
-		failureCount       int
-		maxFailures        int
-		expectedState      PluginState
-		recoveryStrategy   RecoveryStrategy
-		expectRestart      bool
-		expectStop         bool
+		name             string
+		failureCount     int
+		maxFailures      int
+		expectedState    PluginState
+		recoveryStrategy RecoveryStrategy
+		expectRestart    bool
+		expectStop       bool
 	}{
 		{
 			name:          "below_threshold",
@@ -441,8 +441,8 @@ func TestHandleHealthCheckFailure(t *testing.T) {
 			err = lm.Start("test")
 			require.NoError(t, err)
 
-			// Get the plugin entry
-			entry, err := registry.Get("test")
+			// Ensure plugin exists
+			_, err = registry.Get("test")
 			require.NoError(t, err)
 
 			// Create health checker with specific failure count
@@ -464,15 +464,14 @@ func TestHandleHealthCheckFailure(t *testing.T) {
 			assert.Equal(t, tt.failureCount+1, checker.failureCount)
 			assert.False(t, checker.isHealthy)
 
-			// If threshold reached, verify state transition and recovery action
+			// If threshold reached, verify recovery action
 			if checker.failureCount >= checker.maxFailures {
 				// Allow time for async operations
 				time.Sleep(100 * time.Millisecond)
 
-				// Check if state was transitioned (best effort, may not always succeed)
-				if entry.State == StateFailed {
-					assert.Equal(t, StateFailed, entry.State)
-				}
+				// Note: We can't safely check entry.State here due to race condition
+				// with async restart operation. The state transition is tested
+				// in other tests.
 
 				if tt.expectRestart {
 					// Wait for restart to potentially happen
@@ -611,6 +610,3 @@ func TestHealthCheckConcurrency(t *testing.T) {
 
 	wg.Wait()
 }
-
-
-
