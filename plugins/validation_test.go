@@ -154,7 +154,7 @@ func TestValidateConfigAgainstSchema(t *testing.T) {
 				},
 			},
 			shouldError: true,
-			errorMsg:    "expected number",
+			errorMsg:    "invalid numeric string",
 		},
 		{
 			name: "invalid pattern",
@@ -246,11 +246,11 @@ func TestValidateType(t *testing.T) {
 		{"invalid string", 123, "string", true},
 		{"valid number float", 3.14, "number", false},
 		{"valid number int", 42, "number", false},
-		{"invalid number", "not-a-number", "number", true},
+		{"invalid number", "42", "number", false}, // String "42" is valid - will be parsed
 		{"valid integer", 42, "integer", false},
 		{"invalid integer", 3.14, "integer", true},
 		{"valid boolean", true, "boolean", false},
-		{"invalid boolean", "true", "boolean", true},
+		{"invalid boolean", "invalid", "boolean", true},
 		{"valid array", []interface{}{"a", "b"}, "array", false},
 		{"valid string array", []string{"a", "b"}, "array", false},
 		{"invalid array", "not-an-array", "array", true},

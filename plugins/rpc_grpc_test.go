@@ -75,7 +75,7 @@ func TestGRPCServer(t *testing.T) {
 		assert.True(t, resp.Success)
 		assert.Empty(t, resp.Error)
 		assert.NotEmpty(t, resp.Output)
-		assert.Greater(t, resp.ExecutionTimeMs, int64(0))
+		assert.GreaterOrEqual(t, resp.ExecutionTimeMs, int64(0)) // Can be 0 for very fast execution
 		assert.True(t, mockPlugin.executed)
 	})
 

@@ -40,7 +40,7 @@ enabled: false
 timeout: 60
 settings:
   api_key: secret123
-  debug: true
+  debug: "true"
 retry_policy:
   max_attempts: 5
   initial_delay_seconds: 2
@@ -61,7 +61,7 @@ retry_policy:
 		assert.False(t, config.Enabled)
 		assert.Equal(t, 60, config.Timeout)
 		assert.Equal(t, "secret123", config.Settings["api_key"])
-		assert.Equal(t, true, config.Settings["debug"])
+		assert.Equal(t, "true", config.Settings["debug"])
 		require.NotNil(t, config.RetryPolicy)
 		assert.Equal(t, 3, config.RetryPolicy.MaxAttempts) // Default value since Unmarshal doesn't override nested structs
 	})
