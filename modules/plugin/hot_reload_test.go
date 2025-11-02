@@ -498,3 +498,56 @@ func stringContains(s, substr string) bool {
 	}
 	return false
 }
+
+// TestStrContains tests the strContains helper function
+func TestStrContains(t *testing.T) {
+	tests := []struct {
+		name     string
+		s        string
+		substr   string
+		expected bool
+	}{
+		{"exact match", "hello", "hello", true},
+		{"substring at start", "hello world", "hello", true},
+		{"substring at end", "hello world", "world", true},
+		{"substring in middle", "hello world", "lo wo", true},
+		{"not found", "hello", "xyz", false},
+		{"empty substring", "hello", "", true},
+		{"empty string", "", "hello", false},
+		{"both empty", "", "", true},
+		{"substring longer", "hi", "hello", false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := strContains(tt.s, tt.substr)
+			if result != tt.expected {
+				t.Errorf("strContains(%q, %q) = %v, want %v", tt.s, tt.substr, result, tt.expected)
+			}
+		})
+	}
+}
+
+// TestFindSubstr tests the findSubstr helper function
+func TestFindSubstr(t *testing.T) {
+	tests := []struct {
+		name     string
+		s        string
+		substr   string
+		expected bool
+	}{
+		{"found", "hello world", "world", true},
+		{"not found", "hello", "xyz", false},
+		{"empty substr", "test", "", true},
+		{"exact match", "test", "test", true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := findSubstr(tt.s, tt.substr)
+			if result != tt.expected {
+				t.Errorf("findSubstr(%q, %q) = %v, want %v", tt.s, tt.substr, result, tt.expected)
+			}
+		})
+	}
+}
