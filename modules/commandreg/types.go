@@ -25,6 +25,7 @@ type Flag struct {
 	Type        FlagType // Flag type
 	Default     string   // Default value
 	Required    bool     // Whether flag is required
+	EnvVar      string   // Environment variable name for flag value
 }
 
 // FlagType represents the type of a flag value
