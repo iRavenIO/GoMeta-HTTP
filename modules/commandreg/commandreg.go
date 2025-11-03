@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/kousha/gometa/core"
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // CommandRegModule generates CLI command registration code
@@ -96,7 +95,7 @@ func (m *CommandRegModule) Process(ctx *core.Context) error {
 		return fmt.Errorf("cli.commands not found in context")
 	}
 
-	commands, ok := commandsRaw.(map[string]*cli.Command)
+	commands, ok := commandsRaw.(map[string]*Command)
 	if !ok {
 		return fmt.Errorf("cli.commands has invalid type: %T", commandsRaw)
 	}
@@ -108,12 +107,8 @@ func (m *CommandRegModule) Process(ctx *core.Context) error {
 
 	ctx.Logger.Info("Found CLI commands", "count", len(commands))
 
-	// Get CLI config (optional)
-	cliConfigRaw, _ := ctx.Get("cli.config")
-	cliConfig, _ := cliConfigRaw.(*cli.CLIConfig)
-	if cliConfig != nil {
-		ctx.Logger.Debug("Using CLI config", "framework", cliConfig.Framework)
-	}
+	// Note: CLI config integration can be added when CLI module is available
+	// For now, the module uses its own configuration
 
 	// Generate code for each command
 	for name, cmd := range commands {
@@ -178,7 +173,7 @@ func (m *CommandRegModule) Process(ctx *core.Context) error {
 // generateCommand generates code for a single command
 func (m *CommandRegModule) generateCommand(
 	ctx *core.Context,
-	cmd *cli.Command,
+	cmd *Command,
 ) *GenerationResult {
 	startTime := time.Now()
 
@@ -197,7 +192,7 @@ func (m *CommandRegModule) generateCommand(
 	// Generate subcommands if any
 	var subcommandsCode string
 	if len(cmd.Subcommands) > 0 {
-		subcmds := make([]*cli.Command, 0, len(cmd.Subcommands))
+		subcmds := make([]*Command, 0, len(cmd.Subcommands))
 		for _, subcmd := range cmd.Subcommands {
 			subcmds = append(subcmds, subcmd)
 		}
@@ -254,7 +249,7 @@ func (m *CommandRegModule) generateCommand(
 }
 
 // generateFilePath creates output file path for command
-func (m *CommandRegModule) generateFilePath(cmd *cli.Command) string {
+func (m *CommandRegModule) generateFilePath(cmd *Command) string {
 	filename := toSnakeCase(cmd.Name) + "_command.go"
 	return filepath.Join(m.config.OutputDir, filename)
 }

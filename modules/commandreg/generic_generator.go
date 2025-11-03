@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // GenericGenerator generates framework-agnostic CLI code
@@ -16,7 +15,7 @@ func NewGenericGenerator() *GenericGenerator {
 }
 
 // GenerateCommand generates generic command code
-func (g *GenericGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
+func (g *GenericGenerator) GenerateCommand(cmd *Command) (string, error) {
 	if cmd == nil {
 		return "", fmt.Errorf("command cannot be nil")
 	}
@@ -36,7 +35,7 @@ func (g *GenericGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
 }
 
 // GenerateFlags generates generic flag code
-func (g *GenericGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (string, error) {
+func (g *GenericGenerator) GenerateFlags(cmdName string, flags []*Flag) (string, error) {
 	if len(flags) == 0 {
 		return "", nil
 	}
@@ -52,7 +51,7 @@ func (g *GenericGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (str
 }
 
 // GenerateSubcommands generates generic subcommand code
-func (g *GenericGenerator) GenerateSubcommands(parentName string, cmds []*cli.Command) (string, error) {
+func (g *GenericGenerator) GenerateSubcommands(parentName string, cmds []*Command) (string, error) {
 	if len(cmds) == 0 {
 		return "", nil
 	}
@@ -68,7 +67,7 @@ func (g *GenericGenerator) GenerateSubcommands(parentName string, cmds []*cli.Co
 }
 
 // GenerateInit generates generic init code
-func (g *GenericGenerator) GenerateInit(rootCmd string, commands []*cli.Command) (string, error) {
+func (g *GenericGenerator) GenerateInit(rootCmd string, commands []*Command) (string, error) {
 	return "// Generic framework - no init needed\n", nil
 }
 

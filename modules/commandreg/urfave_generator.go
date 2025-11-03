@@ -3,7 +3,6 @@ package commandreg
 import (
 	"fmt"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // UrfaveGenerator generates urfave/cli code
@@ -15,7 +14,7 @@ func NewUrfaveGenerator() *UrfaveGenerator {
 }
 
 // GenerateCommand generates urfave/cli command code
-func (g *UrfaveGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
+func (g *UrfaveGenerator) GenerateCommand(cmd *Command) (string, error) {
 	if cmd == nil {
 		return "", fmt.Errorf("command cannot be nil")
 	}
@@ -25,19 +24,19 @@ func (g *UrfaveGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
 }
 
 // GenerateFlags generates urfave/cli flag code
-func (g *UrfaveGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (string, error) {
+func (g *UrfaveGenerator) GenerateFlags(cmdName string, flags []*Flag) (string, error) {
 	// TODO: Implement urfave/cli flag generation
 	return "// urfave/cli flags - TODO: Implement\n", nil
 }
 
 // GenerateSubcommands generates urfave/cli subcommand code
-func (g *UrfaveGenerator) GenerateSubcommands(parentName string, cmds []*cli.Command) (string, error) {
+func (g *UrfaveGenerator) GenerateSubcommands(parentName string, cmds []*Command) (string, error) {
 	// TODO: Implement urfave/cli subcommand generation
 	return "// urfave/cli subcommands - TODO: Implement\n", nil
 }
 
 // GenerateInit generates urfave/cli init code
-func (g *UrfaveGenerator) GenerateInit(rootCmd string, commands []*cli.Command) (string, error) {
+func (g *UrfaveGenerator) GenerateInit(rootCmd string, commands []*Command) (string, error) {
 	// TODO: Implement urfave/cli init generation
 	return "// urfave/cli init - TODO: Implement\n", nil
 }

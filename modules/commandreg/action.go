@@ -4,9 +4,24 @@ import (
 	"bytes"
 	"fmt"
 	"text/template"
-
-	"github.com/kousha/gometa/modules/cli"
 )
+
+// ActionType represents the type of action
+type ActionType string
+
+const (
+	// ActionTypeCRUD represents CRUD actions (list, create, read, update, delete)
+	ActionTypeCRUD ActionType = "crud"
+	// ActionTypeCustom represents custom actions with handler functions
+	ActionTypeCustom ActionType = "custom"
+)
+
+// Action represents a command action configuration
+type Action struct {
+	Name    string     // Action name (e.g., "list", "create")
+	Type    ActionType // Action type (crud, custom)
+	Handler string     // Handler function name for custom actions
+}
 
 // ActionMapper generates action handler code
 type ActionMapper struct {
@@ -38,7 +53,7 @@ func (m *ActionMapper) loadTemplates() {
 }
 
 // GenerateAction generates action handler code
-func (m *ActionMapper) GenerateAction(action *cli.Action, commandName string) string {
+func (m *ActionMapper) GenerateAction(action *Action, commandName string) string {
 	if action == nil {
 		return m.generateEmptyHandler(commandName)
 	}
@@ -53,7 +68,7 @@ func (m *ActionMapper) GenerateAction(action *cli.Action, commandName string) st
 
 	var tmpl *template.Template
 	switch action.Type {
-	case cli.ActionTypeCRUD:
+	case ActionTypeCRUD:
 		switch action.Name {
 		case "list":
 			tmpl = m.templates["crud_list"]
@@ -68,7 +83,7 @@ func (m *ActionMapper) GenerateAction(action *cli.Action, commandName string) st
 		default:
 			return m.generateEmptyHandler(commandName)
 		}
-	case cli.ActionTypeCustom:
+	case ActionTypeCustom:
 		data["Handler"] = action.Handler
 		tmpl = m.templates["custom"]
 	default:

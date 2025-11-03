@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/kousha/gometa/core"
-	"github.com/kousha/gometa/modules/cli"
 )
 
 func TestCommandRegModule_Name(t *testing.T) {
@@ -72,22 +71,22 @@ func TestCommandRegModule_Lifecycle(t *testing.T) {
 	}
 
 	// Setup CLI commands in context
-	commands := map[string]*cli.Command{
+	commands := map[string]*Command{
 		"user": {
 			Name:        "user",
 			Description: "User management",
 			Aliases:     []string{"u"},
-			Flags: []*cli.Flag{
+			Flags: []*Flag{
 				{
 					Name:        "id",
 					Short:       "i",
 					Description: "User ID",
-					Type:        cli.FlagTypeInt64,
+					Type:        FlagTypeInt64,
 					Required:    true,
 				},
 			},
-			Action: &cli.Action{
-				Type: cli.ActionTypeCRUD,
+			Action: &Action{
+				Type: ActionTypeCRUD,
 				Name: "list",
 			},
 			CreatedAt: time.Now(),
@@ -95,12 +94,12 @@ func TestCommandRegModule_Lifecycle(t *testing.T) {
 		"product": {
 			Name:        "product",
 			Description: "Product management",
-			Flags: []*cli.Flag{
+			Flags: []*Flag{
 				{
 					Name:        "name",
 					Short:       "n",
 					Description: "Product name",
-					Type:        cli.FlagTypeString,
+					Type:        FlagTypeString,
 				},
 			},
 			CreatedAt: time.Now(),
@@ -193,7 +192,7 @@ func TestCommandRegModule_ProcessNoCommands(t *testing.T) {
 	}
 
 	// Set empty commands
-	ctx.Set("cli.commands", map[string]*cli.Command{})
+	ctx.Set("cli.commands", map[string]*Command{})
 
 	// Process should not error
 	err := module.Process(ctx)
@@ -346,7 +345,7 @@ func TestCommandRegModule_GenerateFilePath(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.cmdName, func(t *testing.T) {
-			cmd := &cli.Command{Name: tt.cmdName}
+			cmd := &Command{Name: tt.cmdName}
 			path := module.generateFilePath(cmd)
 
 			if !strings.HasSuffix(path, tt.expected) {

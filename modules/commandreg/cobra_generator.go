@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"text/template"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // CobraGenerator generates spf13/cobra code
@@ -41,7 +40,7 @@ func (g *CobraGenerator) loadTemplates() {
 }
 
 // GenerateCommand generates Cobra command code
-func (g *CobraGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
+func (g *CobraGenerator) GenerateCommand(cmd *Command) (string, error) {
 	if cmd == nil {
 		return "", fmt.Errorf("command cannot be nil")
 	}
@@ -68,7 +67,7 @@ func (g *CobraGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
 }
 
 // GenerateFlags generates Cobra flag code
-func (g *CobraGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (string, error) {
+func (g *CobraGenerator) GenerateFlags(cmdName string, flags []*Flag) (string, error) {
 	if len(flags) == 0 {
 		return "", nil
 	}
@@ -88,7 +87,7 @@ func (g *CobraGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (strin
 }
 
 // GenerateSubcommands generates subcommand registration code
-func (g *CobraGenerator) GenerateSubcommands(parentName string, cmds []*cli.Command) (string, error) {
+func (g *CobraGenerator) GenerateSubcommands(parentName string, cmds []*Command) (string, error) {
 	if len(cmds) == 0 {
 		return "", nil
 	}
@@ -108,7 +107,7 @@ func (g *CobraGenerator) GenerateSubcommands(parentName string, cmds []*cli.Comm
 }
 
 // GenerateInit generates init() function
-func (g *CobraGenerator) GenerateInit(rootCmd string, commands []*cli.Command) (string, error) {
+func (g *CobraGenerator) GenerateInit(rootCmd string, commands []*Command) (string, error) {
 	if len(commands) == 0 {
 		return "", nil
 	}
@@ -151,23 +150,23 @@ func (g *CobraGenerator) GetFrameworkName() string {
 }
 
 // flagTypeMethod returns the Cobra Flags method for a flag type
-func (g *CobraGenerator) flagTypeMethod(flagType cli.FlagType) string {
+func (g *CobraGenerator) flagTypeMethod(flagType FlagType) string {
 	switch flagType {
-	case cli.FlagTypeString:
+	case FlagTypeString:
 		return "StringP"
-	case cli.FlagTypeInt:
+	case FlagTypeInt:
 		return "IntP"
-	case cli.FlagTypeInt64:
+	case FlagTypeInt64:
 		return "Int64P"
-	case cli.FlagTypeBool:
+	case FlagTypeBool:
 		return "BoolP"
-	case cli.FlagTypeFloat64:
+	case FlagTypeFloat64:
 		return "Float64P"
-	case cli.FlagTypeStringSlice:
+	case FlagTypeStringSlice:
 		return "StringSliceP"
-	case cli.FlagTypeIntSlice:
+	case FlagTypeIntSlice:
 		return "IntSliceP"
-	case cli.FlagTypeDuration:
+	case FlagTypeDuration:
 		return "DurationP"
 	default:
 		return "StringP" // Default to string
@@ -175,15 +174,15 @@ func (g *CobraGenerator) flagTypeMethod(flagType cli.FlagType) string {
 }
 
 // flagDefaultValue returns the default value for a flag type
-func (g *CobraGenerator) flagDefaultValue(flag *cli.Flag) string {
+func (g *CobraGenerator) flagDefaultValue(flag *Flag) string {
 	if flag.Default != "" {
 		// Use provided default
 		switch flag.Type {
-		case cli.FlagTypeString:
+		case FlagTypeString:
 			return `"` + escapeString(flag.Default) + `"`
-		case cli.FlagTypeBool:
+		case FlagTypeBool:
 			return flag.Default
-		case cli.FlagTypeStringSlice, cli.FlagTypeIntSlice:
+		case FlagTypeStringSlice, FlagTypeIntSlice:
 			return "nil"
 		default:
 			return flag.Default
@@ -192,15 +191,15 @@ func (g *CobraGenerator) flagDefaultValue(flag *cli.Flag) string {
 
 	// Zero values
 	switch flag.Type {
-	case cli.FlagTypeString:
+	case FlagTypeString:
 		return `""`
-	case cli.FlagTypeInt, cli.FlagTypeInt64, cli.FlagTypeFloat64:
+	case FlagTypeInt, FlagTypeInt64, FlagTypeFloat64:
 		return "0"
-	case cli.FlagTypeBool:
+	case FlagTypeBool:
 		return "false"
-	case cli.FlagTypeStringSlice, cli.FlagTypeIntSlice:
+	case FlagTypeStringSlice, FlagTypeIntSlice:
 		return "nil"
-	case cli.FlagTypeDuration:
+	case FlagTypeDuration:
 		return "0"
 	default:
 		return `""`

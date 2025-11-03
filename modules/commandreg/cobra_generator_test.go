@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 func TestCobraGenerator_GenerateCommand(t *testing.T) {
@@ -13,13 +12,13 @@ func TestCobraGenerator_GenerateCommand(t *testing.T) {
 
 	tests := []struct {
 		name          string
-		cmd           *cli.Command
+		cmd           *Command
 		expectErr     bool
 		checkContains []string
 	}{
 		{
 			name: "simple command",
-			cmd: &cli.Command{
+			cmd: &Command{
 				Name:        "test",
 				Description: "Test command",
 			},
@@ -33,7 +32,7 @@ func TestCobraGenerator_GenerateCommand(t *testing.T) {
 		},
 		{
 			name: "command with aliases",
-			cmd: &cli.Command{
+			cmd: &Command{
 				Name:        "user",
 				Description: "User management",
 				Aliases:     []string{"u", "usr"},
@@ -48,7 +47,7 @@ func TestCobraGenerator_GenerateCommand(t *testing.T) {
 		},
 		{
 			name: "command with examples",
-			cmd: &cli.Command{
+			cmd: &Command{
 				Name:        "user",
 				Description: "User management",
 				Examples:    []string{"user list", "user create"},
@@ -63,7 +62,7 @@ func TestCobraGenerator_GenerateCommand(t *testing.T) {
 		},
 		{
 			name: "hidden command",
-			cmd: &cli.Command{
+			cmd: &Command{
 				Name:        "test",
 				Description: "Test command",
 				Hidden:      true,
@@ -113,14 +112,14 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 	tests := []struct {
 		name          string
 		cmdName       string
-		flags         []*cli.Flag
+		flags         []*Flag
 		expectErr     bool
 		checkContains []string
 	}{
 		{
 			name:          "no flags",
 			cmdName:       "test",
-			flags:         []*cli.Flag{},
+			flags:         []*Flag{},
 			checkContains: []string{
 				// Should return empty string
 			},
@@ -128,12 +127,12 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 		{
 			name:    "string flag",
 			cmdName: "test",
-			flags: []*cli.Flag{
+			flags: []*Flag{
 				{
 					Name:        "name",
 					Short:       "n",
 					Description: "Name parameter",
-					Type:        cli.FlagTypeString,
+					Type:        FlagTypeString,
 					Default:     "default",
 				},
 			},
@@ -149,12 +148,12 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 		{
 			name:    "int flag",
 			cmdName: "test",
-			flags: []*cli.Flag{
+			flags: []*Flag{
 				{
 					Name:        "count",
 					Short:       "c",
 					Description: "Count parameter",
-					Type:        cli.FlagTypeInt,
+					Type:        FlagTypeInt,
 					Default:     "10",
 				},
 			},
@@ -169,12 +168,12 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 		{
 			name:    "bool flag",
 			cmdName: "test",
-			flags: []*cli.Flag{
+			flags: []*Flag{
 				{
 					Name:        "verbose",
 					Short:       "v",
 					Description: "Verbose output",
-					Type:        cli.FlagTypeBool,
+					Type:        FlagTypeBool,
 					Default:     "true",
 				},
 			},
@@ -189,12 +188,12 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 		{
 			name:    "required flag",
 			cmdName: "test",
-			flags: []*cli.Flag{
+			flags: []*Flag{
 				{
 					Name:        "required",
 					Short:       "r",
 					Description: "Required parameter",
-					Type:        cli.FlagTypeString,
+					Type:        FlagTypeString,
 					Required:    true,
 				},
 			},
@@ -208,18 +207,18 @@ func TestCobraGenerator_GenerateFlags(t *testing.T) {
 		{
 			name:    "multiple flags",
 			cmdName: "user",
-			flags: []*cli.Flag{
+			flags: []*Flag{
 				{
 					Name:        "name",
 					Short:       "n",
 					Description: "User name",
-					Type:        cli.FlagTypeString,
+					Type:        FlagTypeString,
 				},
 				{
 					Name:        "age",
 					Short:       "a",
 					Description: "User age",
-					Type:        cli.FlagTypeInt,
+					Type:        FlagTypeInt,
 				},
 			},
 			expectErr: false,
@@ -267,19 +266,19 @@ func TestCobraGenerator_GenerateSubcommands(t *testing.T) {
 	tests := []struct {
 		name          string
 		parentName    string
-		subcommands   []*cli.Command
+		subcommands   []*Command
 		expectErr     bool
 		checkContains []string
 	}{
 		{
 			name:        "no subcommands",
 			parentName:  "user",
-			subcommands: []*cli.Command{},
+			subcommands: []*Command{},
 		},
 		{
 			name:       "single subcommand",
 			parentName: "user",
-			subcommands: []*cli.Command{
+			subcommands: []*Command{
 				{Name: "list", Description: "List users"},
 			},
 			expectErr: false,
@@ -291,7 +290,7 @@ func TestCobraGenerator_GenerateSubcommands(t *testing.T) {
 		{
 			name:       "multiple subcommands",
 			parentName: "user",
-			subcommands: []*cli.Command{
+			subcommands: []*Command{
 				{Name: "list", Description: "List users"},
 				{Name: "create", Description: "Create user"},
 			},
@@ -385,28 +384,28 @@ func TestCobraGenerator_FullCommand(t *testing.T) {
 	gen := NewCobraGenerator()
 
 	// Create a complete command with flags and action
-	cmd := &cli.Command{
+	cmd := &Command{
 		Name:        "user",
 		Description: "User management commands",
 		Aliases:     []string{"u"},
 		Examples:    []string{"user list", "user create --name John"},
-		Flags: []*cli.Flag{
+		Flags: []*Flag{
 			{
 				Name:        "id",
 				Short:       "i",
 				Description: "User ID",
-				Type:        cli.FlagTypeInt64,
+				Type:        FlagTypeInt64,
 				Required:    true,
 			},
 			{
 				Name:        "name",
 				Short:       "n",
 				Description: "User name",
-				Type:        cli.FlagTypeString,
+				Type:        FlagTypeString,
 			},
 		},
-		Action: &cli.Action{
-			Type: cli.ActionTypeCRUD,
+		Action: &Action{
+			Type: ActionTypeCRUD,
 			Name: "list",
 		},
 		CreatedAt: time.Now(),

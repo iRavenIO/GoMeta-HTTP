@@ -3,7 +3,6 @@ package commandreg
 import (
 	"fmt"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // KingpinGenerator generates alecthomas/kingpin code
@@ -15,7 +14,7 @@ func NewKingpinGenerator() *KingpinGenerator {
 }
 
 // GenerateCommand generates kingpin command code
-func (g *KingpinGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
+func (g *KingpinGenerator) GenerateCommand(cmd *Command) (string, error) {
 	if cmd == nil {
 		return "", fmt.Errorf("command cannot be nil")
 	}
@@ -25,19 +24,19 @@ func (g *KingpinGenerator) GenerateCommand(cmd *cli.Command) (string, error) {
 }
 
 // GenerateFlags generates kingpin flag code
-func (g *KingpinGenerator) GenerateFlags(cmdName string, flags []*cli.Flag) (string, error) {
+func (g *KingpinGenerator) GenerateFlags(cmdName string, flags []*Flag) (string, error) {
 	// TODO: Implement kingpin flag generation
 	return "// kingpin flags - TODO: Implement\n", nil
 }
 
 // GenerateSubcommands generates kingpin subcommand code
-func (g *KingpinGenerator) GenerateSubcommands(parentName string, cmds []*cli.Command) (string, error) {
+func (g *KingpinGenerator) GenerateSubcommands(parentName string, cmds []*Command) (string, error) {
 	// TODO: Implement kingpin subcommand generation
 	return "// kingpin subcommands - TODO: Implement\n", nil
 }
 
 // GenerateInit generates kingpin init code
-func (g *KingpinGenerator) GenerateInit(rootCmd string, commands []*cli.Command) (string, error) {
+func (g *KingpinGenerator) GenerateInit(rootCmd string, commands []*Command) (string, error) {
 	// TODO: Implement kingpin init generation
 	return "// kingpin init - TODO: Implement\n", nil
 }

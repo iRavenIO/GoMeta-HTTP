@@ -3,22 +3,21 @@ package commandreg
 import (
 	"fmt"
 
-	"github.com/kousha/gometa/modules/cli"
 )
 
 // Generator generates framework-specific CLI code
 type Generator interface {
 	// GenerateCommand generates command definition code
-	GenerateCommand(cmd *cli.Command) (string, error)
+	GenerateCommand(cmd *Command) (string, error)
 
 	// GenerateFlags generates flag definition code
-	GenerateFlags(cmdName string, flags []*cli.Flag) (string, error)
+	GenerateFlags(cmdName string, flags []*Flag) (string, error)
 
 	// GenerateSubcommands generates subcommand registration code
-	GenerateSubcommands(parentName string, cmds []*cli.Command) (string, error)
+	GenerateSubcommands(parentName string, cmds []*Command) (string, error)
 
 	// GenerateInit generates init() function code
-	GenerateInit(rootCmd string, commands []*cli.Command) (string, error)
+	GenerateInit(rootCmd string, commands []*Command) (string, error)
 
 	// GenerateRoot generates root command code
 	GenerateRoot() (string, error)
