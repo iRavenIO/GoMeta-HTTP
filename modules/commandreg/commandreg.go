@@ -193,9 +193,7 @@ func (m *CommandRegModule) generateCommand(
 	var subcommandsCode string
 	if len(cmd.Subcommands) > 0 {
 		subcmds := make([]*Command, 0, len(cmd.Subcommands))
-		for _, subcmd := range cmd.Subcommands {
-			subcmds = append(subcmds, subcmd)
-		}
+		subcmds = append(subcmds, cmd.Subcommands...)
 		subcommandsCode, err = m.generator.GenerateSubcommands(cmd.Name, subcmds)
 		if err != nil {
 			return NewError(cmd.Name, fmt.Errorf("failed to generate subcommands: %w", err), time.Since(startTime))
