@@ -27,7 +27,7 @@ func (p *GoModParser) Parse() (*GoModInfo, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to open go.mod: %w", err)
 	}
-	defer file.Close()
+	defer func() { _ = file.Close() }() // Explicitly ignore close error for read-only file
 
 	goMod := &GoModInfo{
 		Requires: []*Dependency{},
