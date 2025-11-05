@@ -16,11 +16,11 @@ type PackageInfo struct {
 
 // GoModInfo represents parsed go.mod file content
 type GoModInfo struct {
-	Module    string              // Module path
-	GoVersion string              // Go version requirement
-	Requires  []*Dependency       // Direct dependencies
-	Replaces  map[string]string   // Module replacements (old → new)
-	Excludes  []string            // Excluded module versions
+	Module    string            // Module path
+	GoVersion string            // Go version requirement
+	Requires  []*Dependency     // Direct dependencies
+	Replaces  map[string]string // Module replacements (old → new)
+	Excludes  []string          // Excluded module versions
 }
 
 // Dependency represents a module dependency
@@ -66,10 +66,10 @@ func (t ImportType) String() string {
 
 // DependencyReport provides analysis summary
 type DependencyReport struct {
-	TotalPackages    int       // Total packages discovered
-	InternalPackages int       // Internal packages
-	ExternalDeps     int       // External dependencies
-	MaxDepth         int       // Maximum dependency depth
+	TotalPackages    int        // Total packages discovered
+	InternalPackages int        // Internal packages
+	ExternalDeps     int        // External dependencies
+	MaxDepth         int        // Maximum dependency depth
 	Cycles           [][]string // Circular dependencies found
-	BuildOrder       []string  // Computed build order
+	BuildOrder       []string   // Computed build order
 }

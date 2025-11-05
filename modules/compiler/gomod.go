@@ -10,8 +10,8 @@ import (
 
 // GoModParser parses go.mod files
 type GoModParser struct {
-	path   string
-	goMod  *GoModInfo
+	path  string
+	goMod *GoModInfo
 }
 
 // NewGoModParser creates a new go.mod parser

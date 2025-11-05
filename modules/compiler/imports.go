@@ -11,8 +11,8 @@ import (
 
 // ImportAnalyzer analyzes Go imports
 type ImportAnalyzer struct {
-	modulePath string // Current module path
-	goroot     string // GOROOT for stdlib detection
+	modulePath string          // Current module path
+	goroot     string          // GOROOT for stdlib detection
 	stdlibMap  map[string]bool // Cached stdlib packages
 }
 
